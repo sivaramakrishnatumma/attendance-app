@@ -15,6 +15,13 @@
       "when": 1796787993990,
       "tag": "0001_protect_audit",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796919939424,
+      "tag": "0002_remove_employee_code",
+      "breakpoints": true
     }
   ]
 }

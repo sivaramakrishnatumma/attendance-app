@@ -10,7 +10,7 @@ export default function LoginPage() {
       <Logo />
       <h1 className="mt-12 mb-2 text-[28px] leading-[34px] font-bold">Sign in</h1>
       <p className="text-[15px] leading-[22px] text-muted">
-        Use the employee ID and password your administrator gave you.
+        Use your work email and the password your administrator gave you.
       </p>
       <EmployeeLoginForm />
       <p className="mt-5 text-center text-sm text-muted">Forgot your password? Ask your administrator to reset it.</p>

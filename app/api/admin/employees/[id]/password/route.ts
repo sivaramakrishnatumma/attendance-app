@@ -33,14 +33,14 @@ export async function POST(request: Request, ctx: RouteContext<"/api/admin/emplo
     .where(eq(schema.employees.id, id));
   await endEmployeeSessions(id);
   // A reset also lifts any sign-in pause on this account.
-  await clearFailures(accountKey("employee", employee.employeeCode));
+  await clearFailures(accountKey("employee", employee.email));
 
   await audit({
     actor: { type: "admin", id: env().ADMIN_USERNAME },
     action: "employee.password_reset",
     targetType: "employee",
     targetId: id,
-    details: { employeeCode: employee.employeeCode },
+    details: { email: employee.email },
     ip: clientIp(request),
   });
   return ok({});

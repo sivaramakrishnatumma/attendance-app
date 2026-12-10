@@ -34,7 +34,6 @@ export const employees = pgTable(
   "employees",
   {
     id: uuid("id").primaryKey().defaultRandom(),
-    employeeCode: text("employee_code").notNull(),
     name: text("name").notNull(),
     email: text("email").notNull(),
     mobile: text("mobile").notNull(),
@@ -46,7 +45,6 @@ export const employees = pgTable(
     deactivatedAt: ts("deactivated_at"),
   },
   (t) => [
-    uniqueIndex("employees_code_unique").on(sql`lower(${t.employeeCode})`),
     uniqueIndex("employees_email_unique").on(sql`lower(${t.email})`),
   ],
 );

@@ -20,7 +20,7 @@ async function Today() {
         <div>
           <h1 className="mt-1 mb-0.5 text-2xl leading-[30px] font-bold">Hello, {employee.name.split(" ")[0]}</h1>
           <div className="text-sm text-muted">
-            {employee.name} · {employee.employeeCode}
+            {employee.email}
           </div>
         </div>
         <SignOutButton who="employee" />

@@ -45,7 +45,9 @@ Never commit `.env.local`; it is ignored by git.
 2. **Office settings**: enter the office location (or use the device's location), radius, accuracy limit and weekly offs, then save.
 3. **Employees → Add employee**: give each person the temporary password shown; they must change it at first sign-in at `/login`.
 
-`npm run employee:create` still works as a command-line shortcut for test data.
+Employees sign in with their **email address**; it must be unique.
+
+`npm run employee:create -- "Full Name" name@example.com "+91 98..." 'temp-password'` still works as a command-line shortcut for test data.
 
 ## Scripts
 

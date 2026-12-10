@@ -2,17 +2,20 @@ import { describe, expect, it } from "vitest";
 import { duplicateMessage, isUuid } from "@/lib/employees";
 import { employeeFields, generateTemporaryPassword, newEmployee, officeSettingsInput } from "@/lib/validation";
 
-const good = { employeeCode: "EMP-023", name: "Neha Kulkarni", email: "neha@example.in", mobile: "+91 98765 43210" };
+const good = { name: "Neha Kulkarni", email: "neha@example.in", mobile: "+91 98765 43210" };
 
 describe("employee fields", () => {
-  it("accepts a normal employee and trims spaces", () => {
-    const r = employeeFields.safeParse({ ...good, name: "  Neha Kulkarni  " });
+  it("accepts a normal employee, trims spaces and lower-cases the email", () => {
+    const r = employeeFields.safeParse({ ...good, name: "  Neha Kulkarni  ", email: " Neha@Example.IN " });
     expect(r.success && r.data.name).toBe("Neha Kulkarni");
+    expect(r.success && r.data.email).toBe("neha@example.in");
+  });
+
+  it("has no employee ID field", () => {
+    expect(Object.keys(employeeFields.shape)).toEqual(["name", "email", "mobile"]);
   });
 
   it.each([
-    ["employeeCode", "E", /at least 2/],
-    ["employeeCode", "EMP 01", /letters, numbers/],
     ["email", "not-an-email", /valid email/],
     ["mobile", "12ab", /valid mobile/],
     ["name", "N", /full name/],
@@ -75,8 +78,8 @@ describe("helpers", () => {
   });
 
   it("explains duplicate employees", () => {
-    const err = { cause: { code: "23505", constraint_name: "employees_code_unique" } };
-    expect(duplicateMessage(err)).toMatch(/employee ID/);
+    const err = { cause: { code: "23505", constraint_name: "employees_email_unique" } };
+    expect(duplicateMessage(err)).toMatch(/email/);
     expect(duplicateMessage({ code: "23505", constraint_name: "employees_email_unique" })).toMatch(/email/);
     expect(duplicateMessage(new Error("other"))).toBeNull();
   });

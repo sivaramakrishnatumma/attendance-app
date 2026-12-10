@@ -15,7 +15,7 @@ type Props =
 export function EmployeeForm({ mode, initial, employeeId, initialPassword }: Props) {
   const router = useRouter();
   const [values, setValues] = useState<EmployeeFields>(
-    initial ?? { employeeCode: "", name: "", email: "", mobile: "" },
+    initial ?? { name: "", email: "", mobile: "" },
   );
   const [password, setPassword] = useState(initialPassword ?? "");
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<string, string>>>({});
@@ -55,14 +55,15 @@ export function EmployeeForm({ mode, initial, employeeId, initialPassword }: Pro
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <AdminField label="Full name" id="name" value={values.name} onChange={set("name")} error={fieldErrors.name} autoComplete="off" />
         <AdminField
-          label="Employee ID"
-          id="employeeCode"
-          value={values.employeeCode}
-          onChange={set("employeeCode")}
-          error={fieldErrors.employeeCode}
+          label="Email"
+          id="email"
+          type="email"
+          value={values.email}
+          onChange={set("email")}
+          error={fieldErrors.email}
+          hint="The employee signs in with this email."
           autoComplete="off"
         />
-        <AdminField label="Email" id="email" type="email" value={values.email} onChange={set("email")} error={fieldErrors.email} autoComplete="off" />
         <AdminField
           label="Mobile number"
           id="mobile"

@@ -70,8 +70,8 @@ async function Employees({ searchParams }: PageProps<"/admin/employees">) {
           <input
             name="q"
             defaultValue={q}
-            aria-label="Search by name or ID"
-            placeholder="Search by name or ID"
+            aria-label="Search by name or email"
+            placeholder="Search by name or email"
             className="h-10 w-[260px] rounded-lg border border-field bg-white px-3 text-sm outline-none focus:border-brand"
           />
         </form>
@@ -88,11 +88,10 @@ async function Employees({ searchParams }: PageProps<"/admin/employees">) {
             {q ? `No employees match "${q}".` : show === "inactive" ? "No inactive employees." : "No employees yet. Add your first one."}
           </p>
         ) : (
-          <table className="w-full min-w-[820px] border-collapse text-sm">
+          <table className="w-full min-w-[720px] border-collapse text-sm">
             <thead>
               <tr className="bg-[#f9fafb] text-left text-xs text-muted">
                 <th className="px-4 py-2.5 font-semibold">Name</th>
-                <th className="px-4 py-2.5 font-semibold">ID</th>
                 <th className="px-4 py-2.5 font-semibold">Email</th>
                 <th className="px-4 py-2.5 font-semibold">Mobile</th>
                 <th className="px-4 py-2.5 font-semibold">Phone</th>
@@ -108,7 +107,6 @@ async function Employees({ searchParams }: PageProps<"/admin/employees">) {
                     </Link>
                     {!row.isActive ? <span className="ml-2 text-xs font-semibold text-muted">Inactive</span> : null}
                   </td>
-                  <td className="px-4 py-3 text-muted">{row.employeeCode}</td>
                   <td className="px-4 py-3 text-muted">{row.email}</td>
                   <td className="px-4 py-3 text-muted">{row.mobile}</td>
                   <td className="px-4 py-3">

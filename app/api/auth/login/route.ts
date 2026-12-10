@@ -8,11 +8,11 @@ import { db, schema } from "@/lib/db";
 import { clientIp, fail, isSameOrigin, ok, readBody } from "@/lib/http";
 
 const Body = z.object({
-  employeeId: z.string().trim().min(1, "Enter your employee ID.").max(50),
-  password: z.string().min(1, "Enter your password.").max(200),
+  email: z.string("Enter your email address.").trim().toLowerCase().min(1, "Enter your email address.").max(254),
+  password: z.string("Enter your password.").min(1, "Enter your password.").max(200),
 });
 
-const WRONG = "Employee ID or password is incorrect.";
+const WRONG = "Email or password is incorrect.";
 
 export async function POST(request: Request) {
   if (!isSameOrigin(request)) return fail(403, "forbidden", "This request was refused.");
@@ -20,7 +20,7 @@ export async function POST(request: Request) {
   if (error) return error;
 
   const ip = clientIp(request);
-  const keys = [accountKey("employee", data.employeeId), ipKey(ip)];
+  const keys = [accountKey("employee", data.email), ipKey(ip)];
   const until = await lockedUntil(keys);
   if (until) {
     return fail(429, "paused", "Too many wrong attempts. Try again in 15 minutes.", {
@@ -32,7 +32,7 @@ export async function POST(request: Request) {
   const [employee] = await db()
     .select()
     .from(employees)
-    .where(sql`lower(${employees.employeeCode}) = lower(${data.employeeId})`)
+    .where(sql`lower(${employees.email}) = ${data.email}`)
     .limit(1);
 
   const passwordOk = employee
@@ -46,7 +46,7 @@ export async function POST(request: Request) {
       action: "employee.sign_in_failed",
       targetType: "employee",
       targetId: employee?.id,
-      details: { employeeId: data.employeeId },
+      details: { email: data.email },
       ip,
     });
     return fail(401, "wrong_credentials", WRONG);

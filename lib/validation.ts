@@ -2,14 +2,9 @@
 import { z } from "zod";
 
 export const employeeFields = z.object({
-  employeeCode: z
-    .string()
-    .trim()
-    .min(2, "Employee ID needs at least 2 characters.")
-    .max(20, "Employee ID can be at most 20 characters.")
-    .regex(/^[A-Za-z0-9_-]+$/, "Employee ID can use letters, numbers, - and _ only."),
   name: z.string().trim().min(2, "Enter the full name.").max(100, "Name is too long."),
-  email: z.string().trim().max(254).pipe(z.email("Enter a valid email address.")),
+  // Email is how an employee signs in, so it is stored in lower case.
+  email: z.string().trim().toLowerCase().max(254).pipe(z.email("Enter a valid email address.")),
   mobile: z
     .string()
     .trim()

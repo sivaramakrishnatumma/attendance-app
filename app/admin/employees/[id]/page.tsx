@@ -34,7 +34,7 @@ async function Employee({ params }: PageProps<"/admin/employees/[id]">) {
         </Link>
         <h1 className="mt-1.5 text-[26px] font-bold">{employee.name}</h1>
         <p className="mt-0.5 text-sm text-muted">
-          {employee.employeeCode} ·{" "}
+          {employee.email} ·{" "}
           {employee.isActive ? (
             <span className="font-semibold text-good">Active</span>
           ) : (
@@ -48,7 +48,6 @@ async function Employee({ params }: PageProps<"/admin/employees/[id]">) {
         mode="edit"
         employeeId={employee.id}
         initial={{
-          employeeCode: employee.employeeCode,
           name: employee.name,
           email: employee.email,
           mobile: employee.mobile,

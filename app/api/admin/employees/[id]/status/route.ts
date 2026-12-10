@@ -37,7 +37,7 @@ export async function POST(request: Request, ctx: RouteContext<"/api/admin/emplo
     action: active ? "employee.activated" : "employee.deactivated",
     targetType: "employee",
     targetId: id,
-    details: { employeeCode: employee.employeeCode },
+    details: { email: employee.email },
     ip: clientIp(request),
   });
   return ok({ active });

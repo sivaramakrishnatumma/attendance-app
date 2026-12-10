@@ -45,7 +45,7 @@ describe("tokens", () => {
 
 describe("throttle keys", () => {
   it("normalise the account and keep separate limits", () => {
-    expect(accountKey("employee", " EMP-014 ").key).toBe("employee:emp-014");
+    expect(accountKey("employee", " Priya@Example.com ").key).toBe("employee:priya@example.com");
     expect(accountKey("employee", "x").limit).toBe(LIMITS.account);
     expect(ipKey("1.2.3.4")).toEqual({ key: "ip:1.2.3.4", limit: LIMITS.ip });
     expect(LIMITS.account).toBe(5);

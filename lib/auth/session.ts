@@ -38,7 +38,7 @@ export type EmployeeSession = {
   sessionId: string;
   employee: {
     id: string;
-    employeeCode: string;
+    email: string;
     name: string;
     mustChangePassword: boolean;
   };
@@ -52,7 +52,7 @@ export async function readEmployeeSession(): Promise<EmployeeSession | null> {
     .select({
       sessionId: sessions.id,
       id: employees.id,
-      employeeCode: employees.employeeCode,
+      email: employees.email,
       name: employees.name,
       mustChangePassword: employees.mustChangePassword,
     })

@@ -9,7 +9,6 @@ export type EmployeeListFilter = "active" | "inactive" | "all";
 
 export type EmployeeRow = {
   id: string;
-  employeeCode: string;
   name: string;
   email: string;
   mobile: string;
@@ -24,7 +23,6 @@ export async function listEmployees(filter: EmployeeListFilter, search: string):
   const rows = await db()
     .select({
       id: employees.id,
-      employeeCode: employees.employeeCode,
       name: employees.name,
       email: employees.email,
       mobile: employees.mobile,
@@ -38,7 +36,7 @@ export async function listEmployees(filter: EmployeeListFilter, search: string):
       and(
         filter === "all" ? undefined : eq(employees.isActive, filter === "active"),
         term
-          ? or(ilike(employees.name, `%${escapeLike(term)}%`), ilike(employees.employeeCode, `%${escapeLike(term)}%`))
+          ? or(ilike(employees.name, `%${escapeLike(term)}%`), ilike(employees.email, `%${escapeLike(term)}%`))
           : undefined,
       ),
     )
@@ -79,7 +77,6 @@ export function duplicateMessage(error: unknown): string | null {
   const cause = (error as { cause?: { code?: string; constraint_name?: string } })?.cause ?? error;
   const { code, constraint_name: constraint } = (cause ?? {}) as { code?: string; constraint_name?: string };
   if (code !== "23505") return null;
-  if (constraint === "employees_code_unique") return "Another employee already has this employee ID.";
   if (constraint === "employees_email_unique") return "Another employee already uses this email address.";
   return "This would duplicate an existing employee.";
 }

@@ -13,7 +13,7 @@ if (!url) {
   process.exit(1);
 }
 
-const client = postgres(url, { max: 1, prepare: false });
+const client = postgres(url, { max: 1, prepare: false, onnotice: () => {} });
 await migrate(drizzle(client), { migrationsFolder: "./drizzle" });
 await client.end();
 console.log("Database is up to date.");

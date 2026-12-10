@@ -25,7 +25,7 @@ export async function POST(request: Request) {
       action: "employee.created",
       targetType: "employee",
       targetId: created!.id,
-      details: { employeeCode: fields.employeeCode, name: fields.name, email: fields.email, mobile: fields.mobile },
+      details: { name: fields.name, email: fields.email, mobile: fields.mobile },
       ip: clientIp(request),
     });
     return ok({ id: created!.id });
