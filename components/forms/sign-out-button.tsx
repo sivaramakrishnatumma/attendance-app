@@ -4,8 +4,8 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { postJson } from "@/lib/client/api";
 
-/** Icon button for the employee app, text button for the admin console. */
-export function SignOutButton({ who }: { who: "employee" | "admin" }) {
+/** Icon button (employee header), plain text link (employee screens) or admin sidebar item. */
+export function SignOutButton({ who, variant }: { who: "employee" | "admin"; variant?: "icon" | "text" }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const url = who === "admin" ? "/api/admin/auth/logout" : "/api/auth/logout";
@@ -25,6 +25,13 @@ export function SignOutButton({ who }: { who: "employee" | "admin" }) {
         disabled={busy}
         className="rounded-lg px-3 py-2.5 text-left text-sm font-medium text-muted hover:bg-page"
       >
+        Sign out
+      </button>
+    );
+  }
+  if (variant === "text") {
+    return (
+      <button type="button" onClick={signOut} disabled={busy} className="p-2.5 text-sm font-medium text-brand">
         Sign out
       </button>
     );

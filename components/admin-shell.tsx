@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { SignOutButton } from "@/components/forms/sign-out-button";
 import { ClockIcon } from "@/components/ui";
+import { countPendingDevices } from "@/lib/devices";
 
 const NAV = [
   { href: "/admin", label: "Today" },
@@ -11,7 +12,8 @@ const NAV = [
   { href: "/admin/settings", label: "Office settings" },
 ] as const;
 
-export function AdminShell({ active, children }: { active: (typeof NAV)[number]["href"]; children: ReactNode }) {
+export async function AdminShell({ active, children }: { active: (typeof NAV)[number]["href"]; children: ReactNode }) {
+  const pendingDevices = await countPendingDevices();
   return (
     <div className="flex min-h-dvh flex-wrap items-stretch">
       <nav aria-label="Admin" className="flex max-w-full flex-[1_1_220px] flex-col gap-1 border-r border-line bg-white px-4 py-6">
@@ -28,7 +30,14 @@ export function AdminShell({ active, children }: { active: (typeof NAV)[number][
             aria-current={item.href === active ? "page" : undefined}
             className={`rounded-lg px-3 py-2.5 text-sm ${item.href === active ? "bg-brand-soft font-semibold text-brand" : "font-medium text-[#344054] hover:bg-page"}`}
           >
-            {item.label}
+            <span className="flex items-center justify-between">
+              {item.label}
+              {item.href === "/admin/devices" && pendingDevices > 0 ? (
+                <span className="text-xs font-semibold text-warn" aria-label={`${pendingDevices} waiting`}>
+                  {pendingDevices}
+                </span>
+              ) : null}
+            </span>
           </Link>
         ))}
         <div className="mt-auto pt-4">

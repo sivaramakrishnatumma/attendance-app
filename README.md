@@ -11,8 +11,8 @@ Office attendance for a small team: employees check in and out from an approved 
 | --- | --- |
 | 1 Foundation and sign-in | Done |
 | 2 Employees and office settings | Done |
-| 3 Phone registration and approval | Next |
-| 4 Check-in and check-out | |
+| 3 Phone registration and approval | Done |
+| 4 Check-in and check-out | Next |
 | 5 Employee screens | |
 | 6 Admin attendance | |
 | 7 Release readiness | |
@@ -46,6 +46,10 @@ Never commit `.env.local`; it is ignored by git.
 3. **Employees → Add employee**: give each person the temporary password shown; they must change it at first sign-in at `/login`.
 
 Employees sign in with their **email address**; it must be unique.
+
+After first sign-in, the employee registers their phone (`/register-device`). The phone creates a
+private key that never leaves it; the admin approves the phone under **Devices**. Each employee has
+one approved phone; approving a replacement revokes the old one.
 
 `npm run employee:create -- "Full Name" name@example.com "+91 98..." 'temp-password'` still works as a command-line shortcut for test data.
 
