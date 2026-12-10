@@ -8,7 +8,7 @@ import { PhoneNotUsable } from "./parts";
  * The phone part of the Today screen. Sends an unregistered or waiting phone to registration,
  * shows the blocked state, or the approved phone's name.
  */
-export function TodayDevice() {
+export function TodayDevice({ children }: { children?: React.ReactNode }) {
   const router = useRouter();
   const { view, refresh } = useDevice((fresh) => {
     if (needsRegistration(fresh)) router.replace("/register-device");
@@ -39,14 +39,17 @@ export function TodayDevice() {
   if (view.kind !== "known") return null;
   if (view.state === "active") {
     return (
-      <div className="flex items-center gap-2.5 rounded-xl border border-line bg-white px-3.5 py-3">
+      <>
+        {children}
+        <div className="flex items-center gap-2.5 rounded-xl border border-line bg-white px-3.5 py-3">
         <svg className="h-[18px] w-[18px] text-good" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
           <rect x="6" y="2" width="12" height="20" rx="2" />
           <path d="M11 18h2" />
         </svg>
         <span className="flex-1 text-sm">{view.name}</span>
         <span className="text-[13px] font-semibold text-good">Approved</span>
-      </div>
+        </div>
+      </>
     );
   }
   return <PhoneNotUsable state={view.state as "rejected" | "revoked" | "blocked"} decidedAt={view.decidedAt} />;

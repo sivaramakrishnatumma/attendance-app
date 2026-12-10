@@ -12,8 +12,8 @@ Office attendance for a small team: employees check in and out from an approved 
 | 1 Foundation and sign-in | Done |
 | 2 Employees and office settings | Done |
 | 3 Phone registration and approval | Done |
-| 4 Check-in and check-out | Next |
-| 5 Employee screens | |
+| 4 Check-in and check-out | Done |
+| 5 Employee screens | Next |
 | 6 Admin attendance | |
 | 7 Release readiness | |
 
@@ -50,6 +50,15 @@ Employees sign in with their **email address**; it must be unique.
 After first sign-in, the employee registers their phone (`/register-device`). The phone creates a
 private key that never leaves it; the admin approves the phone under **Devices**. Each employee has
 one approved phone; approving a replacement revokes the old one.
+
+### How a check-in is verified
+
+The phone asks for a one-time challenge (valid 60 s), reads a fresh GPS position, and signs the
+challenge, action, position and times with its device key. The server then checks, in order:
+session → approved phone and valid signature → unused, unexpired challenge (used up) → working day →
+office location set → reading no older than 30 s → GPS accuracy within the limit → distance within
+the radius → not already done today. The time saved is the database's clock. Every rejection is
+saved in `attendance_attempts` with its reason. Check-out runs the same checks.
 
 `npm run employee:create -- "Full Name" name@example.com "+91 98..." 'temp-password'` still works as a command-line shortcut for test data.
 
