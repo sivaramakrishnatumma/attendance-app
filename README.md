@@ -1,0 +1,68 @@
+# Attendance App
+
+Office attendance for a small team: employees check in and out from an approved phone, inside the office geo-fence; an administrator manages employees, phones and records.
+
+- Plan: see the implementation plan document.
+- Stack: Next.js 16 (App Router) + TypeScript, PostgreSQL on Supabase (Mumbai), Drizzle ORM.
+
+## Status
+
+| Module | State |
+| --- | --- |
+| 1 Foundation and sign-in | Done |
+| 2 Employees and office settings | Done |
+| 3 Phone registration and approval | Next |
+| 4 Check-in and check-out | |
+| 5 Employee screens | |
+| 6 Admin attendance | |
+| 7 Release readiness | |
+
+## Run it locally
+
+Requires Node.js 22 or newer.
+
+```bash
+npm install
+cp .env.example .env.local      # then fill in the values (see below)
+npm run db:migrate              # creates the tables in the database
+npm run dev                     # http://localhost:3000
+```
+
+### Environment variables (`.env.local`)
+
+| Name | What |
+| --- | --- |
+| `DATABASE_URL` | Supabase → Project Settings → Database → Connection string → **Transaction pooler** URI |
+| `DATABASE_URL_MIGRATIONS` | Optional. The Session pooler or direct URI, used only by `npm run db:migrate` |
+| `ADMIN_USERNAME` | The admin sign-in name, e.g. `admin` |
+| `ADMIN_PASSWORD_HASH_B64` | Output of `npm run admin:hash -- 'your-admin-password'` (12+ characters) |
+
+Never commit `.env.local`; it is ignored by git.
+
+### First-time setup in the app
+
+1. Sign in as admin at `/admin/login`.
+2. **Office settings**: enter the office location (or use the device's location), radius, accuracy limit and weekly offs, then save.
+3. **Employees → Add employee**: give each person the temporary password shown; they must change it at first sign-in at `/login`.
+
+`npm run employee:create` still works as a command-line shortcut for test data.
+
+## Scripts
+
+| Command | Does |
+| --- | --- |
+| `npm run dev` | Development server |
+| `npm run build` / `npm start` | Production build / server |
+| `npm test` | Unit tests (Vitest) |
+| `npm run typecheck` / `npm run lint` | Type and lint checks |
+| `npm run db:generate` | New SQL migration after changing `lib/db/schema.ts` |
+| `npm run db:migrate` | Apply migrations |
+| `npm run admin:hash` | Value for `ADMIN_PASSWORD_HASH_B64` |
+
+## Security notes
+
+- Passwords: Argon2id. Sessions: random token in an HttpOnly cookie, only its SHA-256 stored.
+- 5 wrong passwords for one account pause it for 15 minutes (30 per network address).
+- Every state-changing API call must come from this site's own pages (Origin check).
+- `audit_log` and `attendance_corrections` are insert-only (database triggers).
+- Row level security is on for every table, which blocks Supabase's public Data API. The app connects as the table owner.
