@@ -47,13 +47,14 @@ export async function getMonthHistory(input: {
 
   const days: HistoryDay[] = datesInMonth(month, firstDay, today).map(({ date, weekday }) => {
     const r = byDate.get(date) ?? null;
+    const status = dayStatus({ date, today, isWeeklyOff: settings.weeklyOffs.includes(weekday), record: r });
     return {
       date,
       weekday,
-      status: dayStatus({ date, today, isWeeklyOff: settings.weeklyOffs.includes(weekday), record: r }),
+      status,
       checkInAt: r?.checkInAt?.toISOString() ?? null,
       checkOutAt: r?.checkOutAt?.toISOString() ?? null,
-      workedMinutes: r?.workedMinutes ?? null,
+      workedMinutes: status === "absent" ? null : (r?.workedMinutes ?? null),
     };
   });
 

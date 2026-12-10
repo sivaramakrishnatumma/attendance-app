@@ -79,3 +79,25 @@ export function monthLabel(month: string): string {
   const [y, m] = month.split("-").map(Number);
   return new Date(Date.UTC(y!, m! - 1, 1)).toLocaleDateString("en-IN", { month: "long", year: "numeric", timeZone: "UTC" });
 }
+
+export function isDate(value: unknown): value is string {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const d = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === value;
+}
+
+/** Every date from `from` to `to` inclusive, newest first, with its weekday. */
+export function datesBetween(from: string, to: string): { date: string; weekday: number }[] {
+  const out: { date: string; weekday: number }[] = [];
+  const end = Date.parse(`${from}T00:00:00Z`);
+  for (let t = Date.parse(`${to}T00:00:00Z`); t >= end; t -= 86_400_000) {
+    const d = new Date(t);
+    out.push({ date: d.toISOString().slice(0, 10), weekday: d.getUTCDay() });
+  }
+  return out;
+}
+
+/** Number of days from `from` to `to` inclusive. */
+export function daysBetween(from: string, to: string): number {
+  return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000) + 1;
+}

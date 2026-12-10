@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { AttendanceSection } from "@/components/admin/employee-attendance";
 import { EmployeeStatusButton, ResetPasswordPanel } from "@/components/admin/employee-actions";
 import { EmployeeForm } from "@/components/admin/employee-form";
 import { AdminShell } from "@/components/admin-shell";
@@ -20,9 +21,10 @@ export default function EmployeePage(props: PageProps<"/admin/employees/[id]">) 
   );
 }
 
-async function Employee({ params }: PageProps<"/admin/employees/[id]">) {
+async function Employee({ params, searchParams }: PageProps<"/admin/employees/[id]">) {
   await requireAdminPage();
   const { id } = await params;
+  const query = await searchParams;
   const employee = await getEmployee(id);
   if (!employee) notFound();
 
@@ -44,6 +46,13 @@ async function Employee({ params }: PageProps<"/admin/employees/[id]">) {
         </p>
       </div>
 
+      <AttendanceSection
+        employee={{ id: employee.id, name: employee.name, createdAt: employee.createdAt }}
+        month={typeof query.month === "string" ? query.month : undefined}
+        correct={typeof query.correct === "string" ? query.correct : undefined}
+      />
+
+      <h2 className="mt-2 text-lg font-semibold">Details</h2>
       <EmployeeForm
         mode="edit"
         employeeId={employee.id}

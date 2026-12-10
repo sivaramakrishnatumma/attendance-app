@@ -1,8 +1,9 @@
 import "server-only";
 import { and, asc, eq, ilike, or, sql } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
+import { isUuid } from "./employees-shared";
 
-const { employees, devices } = schema;
+const { employees } = schema;
 
 export type PhoneState = "approved" | "waiting" | "none";
 export type EmployeeListFilter = "active" | "inactive" | "all";
@@ -28,8 +29,8 @@ export async function listEmployees(filter: EmployeeListFilter, search: string):
       mobile: employees.mobile,
       isActive: employees.isActive,
       mustChangePassword: employees.mustChangePassword,
-      hasActive: sql<boolean>`exists (select 1 from ${devices} d where d.employee_id = ${employees.id} and d.status = 'active')`,
-      hasPending: sql<boolean>`exists (select 1 from ${devices} d where d.employee_id = ${employees.id} and d.status = 'pending')`,
+      hasActive: sql<boolean>`exists (select 1 from "devices" d where d.employee_id = "employees"."id" and d.status = 'active')`,
+      hasPending: sql<boolean>`exists (select 1 from "devices" d where d.employee_id = "employees"."id" and d.status = 'pending')`,
     })
     .from(employees)
     .where(
@@ -64,9 +65,7 @@ export async function getEmployee(id: string) {
   return row ?? null;
 }
 
-export function isUuid(value: string): boolean {
-  return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
-}
+export { isUuid } from "./employees-shared";
 
 function escapeLike(value: string): string {
   return value.replace(/[\\%_]/g, (c) => `\\${c}`);

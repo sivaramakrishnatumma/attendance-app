@@ -14,8 +14,8 @@ Office attendance for a small team: employees check in and out from an approved 
 | 3 Phone registration and approval | Done |
 | 4 Check-in and check-out | Done |
 | 5 Employee screens | Done |
-| 6 Admin attendance | Next |
-| 7 Release readiness | |
+| 6 Admin attendance | Done |
+| 7 Release readiness | Next |
 
 ## Run it locally
 
