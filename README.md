@@ -15,7 +15,7 @@ Office attendance for a small team: employees check in and out from an approved 
 | 4 Check-in and check-out | Done |
 | 5 Employee screens | Done |
 | 6 Admin attendance | Done |
-| 7 Release readiness | Next |
+| 7 Release readiness | Done |
 
 ## Run it locally
 
@@ -62,6 +62,11 @@ saved in `attendance_attempts` with its reason. Check-out runs the same checks.
 
 `npm run employee:create -- "Full Name" name@example.com "+91 98..." 'temp-password'` still works as a command-line shortcut for test data.
 
+## Deploying
+
+See **[DEPLOY.md](DEPLOY.md)**: Supabase, environment variables, Vercel or Render, first-time
+setup at the office, backups and the go-live checklist.
+
 ## Scripts
 
 | Command | Does |
@@ -69,6 +74,7 @@ saved in `attendance_attempts` with its reason. Check-out runs the same checks.
 | `npm run dev` | Development server |
 | `npm run build` / `npm start` | Production build / server |
 | `npm test` | Unit tests (Vitest) |
+| `npm run test:e2e` | End-to-end acceptance tests in Chromium; needs `TEST_DATABASE_URL` (an empty database, wiped each run) and `npx playwright install chromium` once |
 | `npm run typecheck` / `npm run lint` | Type and lint checks |
 | `npm run db:generate` | New SQL migration after changing `lib/db/schema.ts` |
 | `npm run db:migrate` | Apply migrations |
