@@ -1,5 +1,7 @@
 import { Suspense } from "react";
 import { AttendancePanel } from "@/components/employee/attendance-panel";
+import { OfflineBanner } from "@/components/employee/offline-banner";
+import { TabBar } from "@/components/employee/tab-bar";
 import { TodayDevice } from "@/components/employee/today-device";
 import { SignOutButton } from "@/components/forms/sign-out-button";
 import { LoadingScreen } from "@/components/ui";
@@ -30,7 +32,7 @@ async function Today() {
   });
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-[420px] flex-col">
+    <div className="mx-auto flex min-h-dvh w-full max-w-[420px] flex-col">
       <header className="flex items-start justify-between px-6 pt-12">
         <div>
           <div className="text-sm text-muted">{dateLabel}</div>
@@ -39,7 +41,8 @@ async function Today() {
         </div>
         <SignOutButton who="employee" />
       </header>
-      <div className="flex flex-col gap-4 p-6">
+      <main className="flex flex-col gap-4 p-6">
+        <OfflineBanner />
         <TodayDevice>
           <AttendancePanel
             today={{
@@ -53,7 +56,8 @@ async function Today() {
             }}
           />
         </TodayDevice>
-      </div>
-    </main>
+      </main>
+      <TabBar active="today" />
+    </div>
   );
 }
