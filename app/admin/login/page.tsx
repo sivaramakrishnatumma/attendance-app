@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { AdminLoginForm } from "@/components/forms/admin-login-form";
 import { ClockIcon } from "@/components/ui";
 
@@ -22,6 +23,9 @@ export default function AdminLoginPage() {
         </div>
         <AdminLoginForm />
         <p className="text-[13px] leading-[19px] text-muted">After 5 wrong attempts, sign-in is paused for 15 minutes.</p>
+        <Link href="/login" className="text-sm font-semibold text-brand underline-offset-2 hover:underline">
+          ← Employee sign in
+        </Link>
       </div>
     </main>
   );

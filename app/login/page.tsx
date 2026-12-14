@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { EmployeeLoginForm } from "@/components/forms/employee-login-form";
 import { Logo } from "@/components/ui";
 
@@ -14,6 +15,12 @@ export default function LoginPage() {
       </p>
       <EmployeeLoginForm />
       <p className="mt-5 text-center text-sm text-muted">Forgot your password? Ask your administrator to reset it.</p>
+      <p className="mt-3 text-center text-sm text-muted">
+        Administrator?{" "}
+        <Link href="/admin/login" className="font-semibold text-brand underline-offset-2 hover:underline">
+          Admin sign in
+        </Link>
+      </p>
       <div className="mt-auto flex items-start gap-2.5 rounded-xl border border-line bg-white p-3.5 pt-3.5">
         <svg className="mt-px h-[18px] w-[18px] flex-none text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" />
