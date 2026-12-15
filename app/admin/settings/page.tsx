@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { SettingsForm } from "@/components/admin/settings-form";
 import { AdminShell } from "@/components/admin-shell";
-import { LoadingScreen } from "@/components/ui";
+import { AdminFormSkeleton } from "@/components/skeletons";
 import { requireAdminPage } from "@/lib/auth/guards";
 import { getOfficeSettings, isOfficeLocationSet } from "@/lib/settings";
 
@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Office settings" };
 
 export default function SettingsPage() {
   return (
-    <Suspense fallback={<LoadingScreen />}>
+    <Suspense fallback={<AdminFormSkeleton active="/admin/settings" />}>
       <Settings />
     </Suspense>
   );

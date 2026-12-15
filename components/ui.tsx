@@ -71,10 +71,3 @@ export function Alert({ children, tone = "danger" }: { children: ReactNode; tone
   );
 }
 
-export function LoadingScreen() {
-  return (
-    <div className="flex min-h-dvh items-center justify-center text-sm text-muted" aria-busy="true">
-      Loading…
-    </div>
-  );
-}

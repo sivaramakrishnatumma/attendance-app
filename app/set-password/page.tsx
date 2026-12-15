@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { SetPasswordForm } from "@/components/forms/set-password-form";
-import { LoadingScreen } from "@/components/ui";
+import { EmployeeFormSkeleton } from "@/components/skeletons";
 import { requireEmployeePage } from "@/lib/auth/guards";
 
 export const metadata: Metadata = { title: "Set a new password" };
 
 export default function SetPasswordPage() {
   return (
-    <Suspense fallback={<LoadingScreen />}>
+    <Suspense fallback={<EmployeeFormSkeleton />}>
       <SetPassword />
     </Suspense>
   );

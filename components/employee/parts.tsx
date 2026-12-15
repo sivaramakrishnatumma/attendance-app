@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Bone } from "@/components/skeletons";
 
 /** Phone-width page frame used by the employee screens. */
 export function Screen({
@@ -19,7 +20,15 @@ export function Screen({
         <h1 className="mb-2 text-2xl leading-[30px] font-bold">{title}</h1>
         {subtitle ? <p className="text-[15px] leading-[22px] text-muted">{subtitle}</p> : null}
       </div>
-      {busy ? <p className="text-sm text-muted">Checking this phone…</p> : children}
+      {busy ? (
+        <div className="flex flex-col gap-3">
+          <span className="sr-only">Checking this phone…</span>
+          <Bone className="h-24 w-full rounded-[14px]" />
+          <Bone className="h-[52px] w-full rounded-xl" />
+        </div>
+      ) : (
+        children
+      )}
     </main>
   );
 }

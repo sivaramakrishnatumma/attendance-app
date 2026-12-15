@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { DeviceActionButton } from "@/components/admin/device-actions";
 import { AdminShell } from "@/components/admin-shell";
-import { LoadingScreen } from "@/components/ui";
+import { AdminTableSkeleton } from "@/components/skeletons";
 import { requireAdminPage } from "@/lib/auth/guards";
 import { describeBrowser, listPendingDevices, listRegisteredDevices, type DeviceStatus } from "@/lib/devices";
 
@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Devices" };
 
 export default function DevicesPage() {
   return (
-    <Suspense fallback={<LoadingScreen />}>
+    <Suspense fallback={<AdminTableSkeleton active="/admin/devices" />}>
       <Devices />
     </Suspense>
   );

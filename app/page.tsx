@@ -4,7 +4,7 @@ import { OfflineBanner } from "@/components/employee/offline-banner";
 import { TabBar } from "@/components/employee/tab-bar";
 import { TodayDevice } from "@/components/employee/today-device";
 import { SignOutButton } from "@/components/forms/sign-out-button";
-import { LoadingScreen } from "@/components/ui";
+import { TodaySkeleton } from "@/components/skeletons";
 import { getToday } from "@/lib/attendance/server";
 import { requireEmployeePage } from "@/lib/auth/guards";
 import { getOfficeSettings, isOfficeLocationSet } from "@/lib/settings";
@@ -12,7 +12,7 @@ import { getOfficeSettings, isOfficeLocationSet } from "@/lib/settings";
 // Today screen: who is signed in, this phone's state, and check-in / check-out.
 export default function TodayPage() {
   return (
-    <Suspense fallback={<LoadingScreen />}>
+    <Suspense fallback={<TodaySkeleton />}>
       <Today />
     </Suspense>
   );

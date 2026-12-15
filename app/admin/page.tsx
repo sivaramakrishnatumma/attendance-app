@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { AttendanceTable } from "@/components/admin/attendance-table";
 import { AdminShell } from "@/components/admin-shell";
-import { LoadingScreen } from "@/components/ui";
+import { AdminDashboardSkeleton } from "@/components/skeletons";
 import { attendanceRows, todayStats } from "@/lib/attendance/admin";
 import { officeDay } from "@/lib/attendance/rules";
 import { requireAdminPage } from "@/lib/auth/guards";
@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: "Admin" };
 
 export default function AdminTodayPage() {
   return (
-    <Suspense fallback={<LoadingScreen />}>
+    <Suspense fallback={<AdminDashboardSkeleton />}>
       <AdminToday />
     </Suspense>
   );

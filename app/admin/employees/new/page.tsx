@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { EmployeeForm } from "@/components/admin/employee-form";
 import { AdminShell } from "@/components/admin-shell";
-import { LoadingScreen } from "@/components/ui";
+import { AdminFormSkeleton } from "@/components/skeletons";
 import { requireAdminPage } from "@/lib/auth/guards";
 import { generateTemporaryPassword } from "@/lib/validation";
 
@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Add employee" };
 
 export default function NewEmployeePage() {
   return (
-    <Suspense fallback={<LoadingScreen />}>
+    <Suspense fallback={<AdminFormSkeleton active="/admin/employees" />}>
       <NewEmployee />
     </Suspense>
   );

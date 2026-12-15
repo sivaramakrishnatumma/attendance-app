@@ -6,7 +6,7 @@ import { AttendanceSection } from "@/components/admin/employee-attendance";
 import { EmployeeStatusButton, ResetPasswordPanel } from "@/components/admin/employee-actions";
 import { EmployeeForm } from "@/components/admin/employee-form";
 import { AdminShell } from "@/components/admin-shell";
-import { LoadingScreen } from "@/components/ui";
+import { AdminFormSkeleton } from "@/components/skeletons";
 import { requireAdminPage } from "@/lib/auth/guards";
 import { getEmployee } from "@/lib/employees";
 import { generateTemporaryPassword } from "@/lib/validation";
@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: "Employee" };
 
 export default function EmployeePage(props: PageProps<"/admin/employees/[id]">) {
   return (
-    <Suspense fallback={<LoadingScreen />}>
+    <Suspense fallback={<AdminFormSkeleton active="/admin/employees" />}>
       <Employee {...props} />
     </Suspense>
   );

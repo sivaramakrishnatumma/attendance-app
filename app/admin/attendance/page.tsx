@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { AttendanceTable } from "@/components/admin/attendance-table";
 import { AdminShell } from "@/components/admin-shell";
-import { LoadingScreen } from "@/components/ui";
+import { AdminTableSkeleton } from "@/components/skeletons";
 import { attendanceRows } from "@/lib/attendance/admin";
 import { PAGE_SIZE, parseRange } from "@/lib/attendance/range";
 import { officeDay } from "@/lib/attendance/rules";
@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: "Attendance" };
 
 export default function AttendancePage(props: PageProps<"/admin/attendance">) {
   return (
-    <Suspense fallback={<LoadingScreen />}>
+    <Suspense fallback={<AdminTableSkeleton active="/admin/attendance" />}>
       <Attendance {...props} />
     </Suspense>
   );

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { EmployeeStatusButton } from "@/components/admin/employee-actions";
 import { AdminShell } from "@/components/admin-shell";
-import { LoadingScreen } from "@/components/ui";
+import { AdminTableSkeleton } from "@/components/skeletons";
 import { requireAdminPage } from "@/lib/auth/guards";
 import { countEmployees, listEmployees, type EmployeeListFilter, type PhoneState } from "@/lib/employees";
 
@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Employees" };
 
 export default function EmployeesPage(props: PageProps<"/admin/employees">) {
   return (
-    <Suspense fallback={<LoadingScreen />}>
+    <Suspense fallback={<AdminTableSkeleton active="/admin/employees" withAction />}>
       <Employees {...props} />
     </Suspense>
   );

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { TabBar } from "@/components/employee/tab-bar";
-import { LoadingScreen } from "@/components/ui";
+import { HistorySkeleton } from "@/components/skeletons";
 import { getMonthHistory } from "@/lib/attendance/history";
 import { formatWorked, officeDay } from "@/lib/attendance/rules";
 import { isMonth, monthLabel, monthOf, shiftMonth, STATUS_LABEL, type DayStatus } from "@/lib/attendance/status";
@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "My history" };
 
 export default function HistoryPage(props: PageProps<"/history">) {
   return (
-    <Suspense fallback={<LoadingScreen />}>
+    <Suspense fallback={<HistorySkeleton />}>
       <History {...props} />
     </Suspense>
   );

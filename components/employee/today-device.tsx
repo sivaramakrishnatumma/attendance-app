@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useDevice, type DeviceView } from "@/lib/client/use-device";
+import { PhoneCheckSkeleton } from "@/components/skeletons";
 import { PhoneNotUsable } from "./parts";
 
 /**
@@ -16,7 +17,7 @@ export function TodayDevice({ children }: { children?: React.ReactNode }) {
   const mustRegister = needsRegistration(view);
 
   if (view.kind === "loading" || mustRegister) {
-    return <p className="px-1 text-sm text-muted">Checking this phone…</p>;
+    return <PhoneCheckSkeleton />;
   }
   if (view.kind === "unsupported") {
     return (
