@@ -22,7 +22,11 @@ export async function sendJson<T = Record<string, unknown>>(
     });
     const data = (await response.json().catch(() => null)) as ApiResult<T> | null;
     if (data && typeof data.ok === "boolean") return data;
-    return { ok: false, code: "server", message: "Something went wrong. Please try again." };
+    return {
+      ok: false,
+      code: "server",
+      message: `Something went wrong on the server (error ${response.status}). Please try again in a moment.`,
+    };
   } catch {
     return { ok: false, code: "network", message: "Couldn't reach the server. Check your connection and try again." };
   }
